@@ -1,0 +1,75 @@
+/*
+  These 3 lines are the standard, correct way to import Tailwind CSS.
+*/
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  This @layer block defines your root variables.
+  We use HSL values for colors, which are easier to manage.
+*/
+@layer base {
+  :root {
+    /* A softer, "aesthetic" light mode palette */
+    --background: hsl(0, 0%, 100%); /* White */
+    --foreground: hsl(222, 47%, 11%); /* Dark Blue/Black */
+
+    /* Accent Colors */
+    --primary: hsl(217, 91%, 60%);
+    --primary-foreground: hsl(210, 40%, 98%);
+
+    /* Border & Input */
+    --border: hsl(214, 32%, 91%);
+    --input: hsl(214, 32%, 91%);
+  }
+
+  /* Dark mode palette */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      /* A softer, "aesthetic" dark mode palette */
+      --background: hsl(222, 47%, 11%); /* Dark Blue/Black */
+      --foreground: hsl(210, 40%, 98%); /* Near White */
+
+      /* Accent Colors */
+      --primary: hsl(217, 91%, 60%);
+      --primary-foreground: hsl(210, 40%, 98%);
+
+      /* Border & Input */
+      --border: hsl(217, 33%, 20%);
+      --input: hsl(217, 33%, 20%);
+    }
+  }
+
+  /*
+    Apply the styles to the body.
+  */
+  body {
+    /* Apply the background and text colors */
+    background-color: var(--background);
+    color: var(--foreground);
+
+    /* A much cleaner, modern font stack */
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+      Arial, "Noto Sans", "Liberation Sans", sans-serif;
+
+    /* Improves font rendering for a cleaner look */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Adds smooth scrolling when you click internal links */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Adds a subtle, quick transition to all elements */
+  *,
+  *::before,
+  *::after {
+    transition-property: color, background-color, border-color,
+      text-decoration-color, fill, stroke, opacity, box-shadow, transform;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+  }
+}
